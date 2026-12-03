@@ -429,7 +429,7 @@ function frame(){
     pPos[i*3]+=p.vx*sdt;pPos[i*3+1]+=p.vy*sdt;pPos[i*3+2]+=p.vz*sdt;
     if(p.t==1){const f=1-p.age/p.life;pCol[i*3]=1;pCol[i*3+1]=.35+.35*(1-f);pCol[i*3+2]=.24+.45*(1-f);}}
     pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;}
-  if(!paused&&cur>=-1){autoT+=dt*tempo;if(autoT>6){autoT=0;select(cur+1>=steps.length?-1:cur+1);}}
+  if(!paused&&cur>=-1){autoT+=dt*tempo;if(autoT>20){autoT=0;select(cur+1>=steps.length?-1:cur+1);}}
   controls.update();renderer.render(scene,camera);
 }
 
