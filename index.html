@@ -326,10 +326,12 @@ const BUILD={
 };
 
 /* Beschriftung */
-function label(text){const c=document.createElement("canvas");c.width=512;c.height=96;const x=c.getContext("2d");
-  x.fillStyle="rgba(20,30,48,.85)";x.fillRect(0,0,512,96);x.strokeStyle="#6d8ac4";x.lineWidth=3;x.strokeRect(2,2,508,92);
-  x.fillStyle="#fff";x.font="bold 32px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(text,256,48,490);
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(4.4,.83,1);s.renderOrder=5;return s;}
+function label(text, percentage){const c=document.createElement("canvas");c.width=512;c.height=128;const x=c.getContext("2d");
+  x.fillStyle="rgba(20,30,48,.85)";x.fillRect(0,0,512,128);x.strokeStyle="#6d8ac4";x.lineWidth=3;x.strokeRect(2,2,508,124);
+  x.textAlign="center";x.textBaseline="middle";
+  x.fillStyle="#fff";x.font="bold 28px sans-serif";x.fillText(text,256,40,490);
+  x.fillStyle="#ffd24a";x.font="bold 25px sans-serif";x.fillText(`${percentage.toFixed(0)} % verbleibend`,256,91,490);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(4.4,1.1,1);s.renderOrder=5;return s;}
 
 /* ============ Anlage aufbauen ============ */
 let plant=null,stations=[],steps=[],cur=-1,paused=false,tempo=1,autoT=0,moveT=0;
@@ -358,7 +360,7 @@ function loadPlant(cat,name){
   stations=[];compute();
   const n=steps.length;
   steps.forEach((s,i)=>{const g=new THREE.Group();(BUILD[s.k]||BUILD.tank)(g,0xd0a040);g.position.x=(i-(n-1)/2)*SP;
-    const l=label(s.n);l.position.set(0,4.2,0);g.add(l);
+    const l=label(s.n, Eout[i]);l.position.set(0,4.2,0);g.add(l);
     // Basis
     const base=new THREE.Mesh(CY(2,.12,32),M(0x2b3a58));base.position.y=.06;g.add(base);
     world.add(g);stations.push(g);});
