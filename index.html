@@ -388,7 +388,7 @@ function select(i,instant){
   else{const x=stations[i].position.x;goal.t.set(x,1.4,0);const off=camera.position.clone().sub(controls.target);
     if(off.length()<1)off.set(0,4,9);off.setLength(11);goal.c.copy(goal.t).add(off);ring.visible=true;ring.position.x=x;
     const ci=document.querySelectorAll(".card")[i];if(ci)ci.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});}
-  if(instant){controls.target.copy(goal.t);camera.position.copy(goal.c);moveT=0;}else moveT=2.5;
+  if(instant){controls.target.copy(goal.t);camera.position.copy(goal.c);moveT=0;}else moveT=5;
   renderInfo();
 }
 function renderInfo(){
